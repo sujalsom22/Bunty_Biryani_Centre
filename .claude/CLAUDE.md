@@ -35,8 +35,8 @@ The project is built in batches (brief §31). Do **only the current batch**; don
 | 4 | Checkout + batch/express delivery selection | `batch-04-checkout-delivery.md` | Built 2026-10-06; desktop runbook K1–K13 passed 2026-10-06; K14 (Enter key) and the phone + TalkBack check moved to Batch 7 §13 (M6) |
 | 5 | Order creation + inventory | `batch-05-orders-inventory.md` | Built 2026-10-26; 45 test files green; concurrency tested; desktop runbook passed |
 | 6 | Vendor dashboard + batch grouping (+ admin menu, stock, delivery settings) | `batch-06-vendor-dashboard.md` | Built 2026-10-27; desktop runbook A1–A21 passed 2026-10-27; phone day §9.6 moved to Batch 7 §13 (M9) |
-| 7 | Testing + mobile polish | `batch-07-testing-polish.md` | Built 2026-10-27; 53 unit/integration test files (499 tests) + 40 Playwright E2E tests passing; bundle 121.95 KB gzipped |
-| 8 | Deployment + production verification | `batch-08-deployment.md` | Built 2026-10-27; `render.yaml`, multi-stage Dockerfile, canonical host redirect, smoke test (`pnpm smoke:test`), `docs/runbook.md` & `docs/vendor-guide.md` complete |
+| 7 | Testing + mobile polish | `batch-07-testing-polish.md` | Built 2026-10-27; 53 unit/integration test files (499 tests) + 40 Playwright E2E tests passing; bundle 121.95 KB gzipped. Re-checked 2026-12-11: lint, typecheck and 54 files (505 tests) green |
+| 8 | Deployment + production verification | `batch-08-deployment.md` | Built 2026-10-27; `render.yaml`, multi-stage Dockerfile, canonical host redirect, smoke test (`pnpm smoke:test`), `docs/runbook.md` & `docs/vendor-guide.md` complete. Not yet deployed: first deploy steps are `docs/runbook.md` §2 |
 
 Update the Status column when a batch is finished.
 
@@ -80,7 +80,7 @@ pnpm check:bundle                # verify bundle budget (<= 130 KB gzipped)
 
 ## Deployment
 
-- **Hosting platform**: Render (Blueprint `render.yaml`) or Railway.
+- **Hosting platform**: Render (Blueprint `render.yaml`) or Railway. `render.yaml` uses Render's native Node runtime (build → `pnpm db:deploy` pre-deploy → `pnpm start`); the `Dockerfile` is only used if the service is switched to Docker. Only `APP_ORIGIN` must be set by hand; `JWT_SECRET` is generated and `DATABASE_URL` comes from `bbc-db`. After the first deploy, run `pnpm db:seed:initial` and `pnpm admin:create:prod` in the Render Shell.
 - **Region**: Singapore (`singapore` / `asia-southeast1`).
 - **Live URL**: Configured via `APP_ORIGIN` (Render default `https://bbc-web.onrender.com`, custom domain supported with canonical host redirect).
 - **Runbooks & Operational Guides**:
